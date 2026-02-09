@@ -1,0 +1,274 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* PetVida Design System - Pet Shop Itajaí */
+
+@layer base {
+  :root {
+    /* Cores principais - Teal suave e acolhedor */
+    --background: 180 20% 99%;
+    --foreground: 200 25% 15%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 200 25% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 200 25% 15%;
+
+    /* Primary - Teal/Cyan acolhedor */
+    --primary: 175 65% 40%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Secondary - Coral quente */
+    --secondary: 25 85% 60%;
+    --secondary-foreground: 0 0% 100%;
+
+    /* Muted - Cinza azulado suave */
+    --muted: 180 15% 95%;
+    --muted-foreground: 200 15% 45%;
+
+    /* Accent - Verde menta suave */
+    --accent: 160 40% 92%;
+    --accent-foreground: 175 65% 30%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 180 20% 88%;
+    --input: 180 20% 88%;
+    --ring: 175 65% 40%;
+
+    --radius: 0.75rem;
+
+    /* Custom tokens */
+    --success: 145 65% 42%;
+    --success-foreground: 0 0% 100%;
+    
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 100%;
+
+    /* Gradients */
+    --gradient-hero: linear-gradient(135deg, hsl(175 65% 40%) 0%, hsl(160 55% 45%) 100%);
+    --gradient-warm: linear-gradient(135deg, hsl(25 85% 60%) 0%, hsl(15 80% 55%) 100%);
+    --gradient-soft: linear-gradient(180deg, hsl(180 20% 99%) 0%, hsl(180 15% 96%) 100%);
+    
+    /* Shadows */
+    --shadow-sm: 0 1px 2px hsl(200 25% 15% / 0.05);
+    --shadow-md: 0 4px 6px -1px hsl(200 25% 15% / 0.08), 0 2px 4px -2px hsl(200 25% 15% / 0.05);
+    --shadow-lg: 0 10px 15px -3px hsl(200 25% 15% / 0.1), 0 4px 6px -4px hsl(200 25% 15% / 0.05);
+    --shadow-xl: 0 20px 25px -5px hsl(200 25% 15% / 0.12), 0 8px 10px -6px hsl(200 25% 15% / 0.05);
+    --shadow-primary: 0 4px 14px hsl(175 65% 40% / 0.25);
+    --shadow-secondary: 0 4px 14px hsl(25 85% 60% / 0.25);
+
+    /* Sidebar */
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 200 25% 25%;
+    --sidebar-primary: 175 65% 40%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 160 40% 92%;
+    --sidebar-accent-foreground: 175 65% 30%;
+    --sidebar-border: 180 20% 88%;
+    --sidebar-ring: 175 65% 40%;
+  }
+
+  .dark {
+    --background: 200 25% 10%;
+    --foreground: 180 15% 95%;
+
+    --card: 200 25% 12%;
+    --card-foreground: 180 15% 95%;
+
+    --popover: 200 25% 12%;
+    --popover-foreground: 180 15% 95%;
+
+    --primary: 175 60% 50%;
+    --primary-foreground: 200 25% 10%;
+
+    --secondary: 25 80% 55%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 200 20% 18%;
+    --muted-foreground: 180 10% 60%;
+
+    --accent: 175 30% 20%;
+    --accent-foreground: 175 60% 70%;
+
+    --destructive: 0 62% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 200 20% 20%;
+    --input: 200 20% 20%;
+    --ring: 175 60% 50%;
+
+    --sidebar-background: 200 25% 10%;
+    --sidebar-foreground: 180 15% 95%;
+    --sidebar-primary: 175 60% 50%;
+    --sidebar-primary-foreground: 200 25% 10%;
+    --sidebar-accent: 175 30% 20%;
+    --sidebar-accent-foreground: 175 60% 70%;
+    --sidebar-border: 200 20% 20%;
+    --sidebar-ring: 175 60% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading font-bold tracking-tight;
+  }
+}
+
+@layer components {
+  .container-custom {
+    @apply w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  .section-padding {
+    @apply py-16 md:py-24;
+  }
+
+  .text-gradient-primary {
+    @apply bg-clip-text text-transparent;
+    background-image: var(--gradient-hero);
+  }
+
+  .text-gradient-warm {
+    @apply bg-clip-text text-transparent;
+    background-image: var(--gradient-warm);
+  }
+
+  .card-hover {
+    @apply transition-all duration-300 hover:-translate-y-1;
+    box-shadow: var(--shadow-md);
+  }
+
+  .card-hover:hover {
+    box-shadow: var(--shadow-xl);
+  }
+
+  .btn-shadow-primary {
+    box-shadow: var(--shadow-primary);
+  }
+
+  .btn-shadow-secondary {
+    box-shadow: var(--shadow-secondary);
+  }
+}
+
+@layer utilities {
+  .animate-fade-in {
+    animation: fadeIn 0.6s ease-out forwards;
+  }
+
+  .animate-fade-in-up {
+    animation: fadeInUp 0.6s ease-out forwards;
+  }
+
+  .animate-slide-in-left {
+    animation: slideInLeft 0.6s ease-out forwards;
+  }
+
+  .animate-slide-in-right {
+    animation: slideInRight 0.6s ease-out forwards;
+  }
+
+  .animate-scale-in {
+    animation: scaleIn 0.5s ease-out forwards;
+  }
+
+  .animation-delay-100 {
+    animation-delay: 100ms;
+  }
+
+  .animation-delay-200 {
+    animation-delay: 200ms;
+  }
+
+  .animation-delay-300 {
+    animation-delay: 300ms;
+  }
+
+  .animation-delay-400 {
+    animation-delay: 400ms;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}

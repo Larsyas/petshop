@@ -1,0 +1,8 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import IndexPage from "../lovable/pages/Index";
+---
+
+<BaseLayout>
+  <IndexPage client:only="react" />
+</BaseLayout>
